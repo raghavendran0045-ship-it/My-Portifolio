@@ -1,0 +1,1752 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Peddapuli Sri Raghavendran | Cloud & DevOps Engineer</title>
+  <meta name="description" content="Interactive portfolio of Peddapuli Sri Raghavendran - DevOps Engineer specializing in AWS Cloud Infrastructure, Kubernetes, Java Spring Boot Microservices, Terraform IaC, CI/CD Pipelines, and Observability." />
+
+  <!-- Google Fonts & FontAwesome -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,400;0,500;0,700;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+  <style>
+    :root {
+      --bg-main: #080c14;
+      --bg-card: rgba(15, 23, 42, 0.7);
+      --bg-card-hover: rgba(30, 41, 59, 0.85);
+      --border-card: rgba(255, 255, 255, 0.08);
+      --border-card-hover: rgba(56, 189, 248, 0.4);
+      --accent-cyan: #38bdf8;
+      --accent-blue: #6366f1;
+      --accent-emerald: #10b981;
+      --accent-purple: #a855f7;
+      --accent-amber: #f59e0b;
+      --text-main: #f3f4f6;
+      --text-muted: #9ca3af;
+      --font-sans: 'Plus Jakarta Sans', sans-serif;
+      --font-mono: 'JetBrains Mono', monospace;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background-color: var(--bg-main);
+      color: var(--text-main);
+      font-family: var(--font-sans);
+      line-height: 1.6;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    /* Scroll Progress Bar */
+    .scroll-progress {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 3px;
+      background: linear-gradient(90deg, var(--accent-cyan), var(--accent-blue), var(--accent-emerald));
+      width: 0%;
+      z-index: 1000;
+      transition: width 0.1s ease-out;
+      box-shadow: 0 0 10px var(--accent-cyan);
+    }
+
+    /* Ambient Background Effects */
+    .bg-grid {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100vw;
+      height: 100vh;
+      background-image: 
+        linear-gradient(to right, rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
+      background-size: 40px 40px;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .glow-sphere-1 {
+      position: fixed;
+      top: -120px;
+      left: 20%;
+      width: 600px;
+      height: 600px;
+      background: radial-gradient(circle, rgba(56, 189, 248, 0.14) 0%, rgba(8, 12, 20, 0) 70%);
+      filter: blur(70px);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .glow-sphere-2 {
+      position: fixed;
+      bottom: -100px;
+      right: 10%;
+      width: 650px;
+      height: 650px;
+      background: radial-gradient(circle, rgba(99, 102, 241, 0.12) 0%, rgba(8, 12, 20, 0) 70%);
+      filter: blur(90px);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* Navigation Header */
+    nav {
+      position: fixed;
+      top: 15px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 92%;
+      max-width: 1240px;
+      background: rgba(15, 23, 42, 0.8);
+      backdrop-filter: blur(20px);
+      border: 1px solid var(--border-card);
+      border-radius: 999px;
+      padding: 12px 28px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      z-index: 100;
+      box-shadow: 0 15px 35px rgba(0,0,0,0.5);
+    }
+
+    .nav-brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      font-size: 1.1rem;
+      color: #fff;
+      text-decoration: none;
+    }
+
+    .nav-brand .logo-tag {
+      font-family: var(--font-mono);
+      color: var(--accent-cyan);
+      background: rgba(56, 189, 248, 0.1);
+      padding: 4px 10px;
+      border-radius: 8px;
+      border: 1px solid rgba(56, 189, 248, 0.2);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 26px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      color: var(--text-muted);
+      text-decoration: none;
+      font-size: 0.92rem;
+      font-weight: 500;
+      transition: all 0.2s ease;
+    }
+
+    .nav-links a:hover {
+      color: var(--accent-cyan);
+    }
+
+    .nav-right-tools {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .theme-picker {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(8, 12, 20, 0.6);
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--border-card);
+    }
+
+    .color-dot {
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      cursor: pointer;
+      transition: transform 0.2s;
+    }
+
+    .color-dot:hover {
+      transform: scale(1.3);
+    }
+
+    .dot-cyan { background: #38bdf8; }
+    .dot-emerald { background: #10b981; }
+    .dot-purple { background: #a855f7; }
+    .dot-amber { background: #f59e0b; }
+
+    .status-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(16, 185, 129, 0.1);
+      border: 1px solid rgba(16, 185, 129, 0.3);
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--accent-emerald);
+      font-family: var(--font-mono);
+    }
+
+    .status-dot {
+      width: 8px;
+      height: 8px;
+      background-color: var(--accent-emerald);
+      border-radius: 50%;
+      box-shadow: 0 0 10px var(--accent-emerald);
+      animation: pulse 2s infinite;
+    }
+
+    @keyframes pulse {
+      0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.7); }
+      70% { transform: scale(1); box-shadow: 0 0 0 8px rgba(16, 185, 129, 0); }
+      100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(16, 185, 129, 0); }
+    }
+
+    /* Container Layout */
+    main {
+      position: relative;
+      z-index: 1;
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    section {
+      padding: 90px 0 40px;
+    }
+
+    .section-header {
+      margin-bottom: 45px;
+    }
+
+    .section-tag {
+      font-family: var(--font-mono);
+      font-size: 0.85rem;
+      color: var(--accent-cyan);
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .section-tag::before {
+      content: '//';
+      color: var(--accent-blue);
+    }
+
+    .section-title {
+      font-size: 2.3rem;
+      font-weight: 800;
+      color: #fff;
+      letter-spacing: -0.5px;
+    }
+
+    /* Hero Section */
+    .hero-section {
+      min-height: 90vh;
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 40px;
+      align-items: center;
+      padding-top: 130px;
+    }
+
+    .hero-content h1 {
+      font-size: 3.6rem;
+      font-weight: 800;
+      line-height: 1.15;
+      margin-bottom: 16px;
+      color: #ffffff;
+      letter-spacing: -1px;
+    }
+
+    .hero-content .highlight {
+      background: linear-gradient(135deg, var(--accent-cyan), var(--accent-blue));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero-role {
+      font-size: 1.25rem;
+      font-weight: 600;
+      color: var(--accent-cyan);
+      font-family: var(--font-mono);
+      margin-bottom: 20px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .hero-bio {
+      font-size: 1.05rem;
+      color: var(--text-muted);
+      margin-bottom: 35px;
+      max-width: 550px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+
+    .btn {
+      padding: 12px 26px;
+      border-radius: 10px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      transition: all 0.25s ease;
+      cursor: pointer;
+      border: none;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--accent-cyan), #0284c7);
+      color: #04101e;
+      box-shadow: 0 4px 20px rgba(56, 189, 248, 0.3);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 25px rgba(56, 189, 248, 0.5);
+    }
+
+    .btn-secondary {
+      background: rgba(30, 41, 59, 0.7);
+      color: var(--text-main);
+      border: 1px solid var(--border-card);
+      backdrop-filter: blur(10px);
+    }
+
+    .btn-secondary:hover {
+      background: rgba(51, 65, 85, 0.8);
+      border-color: var(--accent-cyan);
+      transform: translateY(-2px);
+    }
+
+    /* CLI Terminal with Input Prompt */
+    .terminal-window {
+      background: #090d18;
+      border: 1px solid rgba(56, 189, 248, 0.25);
+      border-radius: 14px;
+      overflow: hidden;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.65);
+      font-family: var(--font-mono);
+    }
+
+    .terminal-header {
+      background: #0f172a;
+      padding: 12px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    }
+
+    .terminal-dots {
+      display: flex;
+      gap: 8px;
+    }
+
+    .dot {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+    }
+
+    .dot-red { background: #ef4444; }
+    .dot-yellow { background: #f59e0b; }
+    .dot-green { background: #10b981; }
+
+    .terminal-title {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    .terminal-tabs {
+      display: flex;
+      gap: 8px;
+      padding: 10px 18px 0;
+      background: #0d1322;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    }
+
+    .terminal-tab {
+      background: transparent;
+      border: none;
+      color: var(--text-muted);
+      padding: 6px 12px;
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      cursor: pointer;
+      border-radius: 6px 6px 0 0;
+      transition: all 0.2s;
+    }
+
+    .terminal-tab.active {
+      background: #090d18;
+      color: var(--accent-cyan);
+      border-top: 2px solid var(--accent-cyan);
+    }
+
+    .terminal-body {
+      padding: 20px;
+      height: 290px;
+      overflow-y: auto;
+      font-size: 0.84rem;
+      line-height: 1.65;
+    }
+
+    .terminal-prompt-line {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 18px;
+      background: #0d1322;
+      border-top: 1px solid rgba(255, 255, 255, 0.05);
+    }
+
+    .terminal-input-field {
+      background: transparent;
+      border: none;
+      outline: none;
+      color: #fff;
+      font-family: var(--font-mono);
+      font-size: 0.85rem;
+      width: 100%;
+    }
+
+    .prompt-user { color: var(--accent-emerald); }
+    .prompt-host { color: var(--accent-cyan); }
+    .out-info { color: var(--text-muted); }
+    .out-success { color: var(--accent-emerald); }
+    .out-warn { color: var(--accent-amber); }
+
+    /* Certifications Ribbon */
+    .cert-ribbon {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 20px;
+      margin-top: 40px;
+    }
+
+    .cert-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-card);
+      border-radius: 14px;
+      padding: 20px;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      transition: all 0.3s ease;
+    }
+
+    .cert-card:hover {
+      border-color: var(--border-card-hover);
+      transform: translateY(-4px);
+      background: var(--bg-card-hover);
+    }
+
+    .cert-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 12px;
+      background: rgba(56, 189, 248, 0.1);
+      color: var(--accent-cyan);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.4rem;
+      flex-shrink: 0;
+    }
+
+    .cert-info h4 {
+      font-size: 0.95rem;
+      color: #fff;
+      margin-bottom: 2px;
+    }
+
+    .cert-info p {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    /* Infrastructure Simulator Widget */
+    .sim-container {
+      background: var(--bg-card);
+      border: 1px solid var(--border-card);
+      border-radius: 18px;
+      padding: 35px 30px;
+      margin-top: 40px;
+      backdrop-filter: blur(16px);
+    }
+
+    .sim-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 24px;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    .sim-header h3 {
+      font-size: 1.3rem;
+      color: #fff;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .sim-slider-box {
+      margin-bottom: 30px;
+    }
+
+    .sim-slider-label {
+      display: flex;
+      justify-content: space-between;
+      font-family: var(--font-mono);
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      margin-bottom: 10px;
+    }
+
+    .sim-slider-label span strong {
+      color: var(--accent-cyan);
+    }
+
+    .sim-slider {
+      width: 100%;
+      height: 8px;
+      border-radius: 5px;
+      background: #1e293b;
+      outline: none;
+      accent-color: var(--accent-cyan);
+      cursor: pointer;
+    }
+
+    .sim-metrics-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 20px;
+    }
+
+    .sim-metric-card {
+      background: rgba(9, 13, 24, 0.8);
+      border: 1px solid var(--border-card);
+      border-radius: 12px;
+      padding: 18px;
+      text-align: center;
+    }
+
+    .sim-metric-val {
+      font-family: var(--font-mono);
+      font-size: 1.8rem;
+      font-weight: 700;
+      color: var(--accent-cyan);
+      margin-bottom: 4px;
+    }
+
+    .sim-metric-lbl {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+    }
+
+    /* Skills Section */
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 30px;
+    }
+
+    .filter-btn {
+      background: rgba(15, 23, 42, 0.6);
+      border: 1px solid var(--border-card);
+      color: var(--text-muted);
+      padding: 8px 18px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .filter-btn:hover, .filter-btn.active {
+      background: rgba(56, 189, 248, 0.15);
+      border-color: var(--accent-cyan);
+      color: var(--accent-cyan);
+    }
+
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 22px;
+    }
+
+    .skill-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-card);
+      backdrop-filter: blur(12px);
+      border-radius: 14px;
+      padding: 24px;
+      transition: all 0.3s ease;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .skill-card:hover {
+      background: var(--bg-card-hover);
+      border-color: var(--border-card-hover);
+      transform: translateY(-4px);
+    }
+
+    .skill-header {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 14px;
+    }
+
+    .skill-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 10px;
+      background: rgba(56, 189, 248, 0.1);
+      color: var(--accent-cyan);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.3rem;
+    }
+
+    .skill-card h3 {
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: #fff;
+    }
+
+    .skill-desc {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      margin-bottom: 16px;
+    }
+
+    .skill-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .skill-tag {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      padding: 4px 10px;
+      background: rgba(15, 23, 42, 0.8);
+      border-radius: 6px;
+      color: var(--accent-cyan);
+      border: 1px solid rgba(56, 189, 248, 0.15);
+    }
+
+    /* Pipeline Visualizer */
+    .pipeline-container {
+      background: var(--bg-card);
+      border: 1px solid var(--border-card);
+      border-radius: 16px;
+      padding: 35px 25px;
+      backdrop-filter: blur(12px);
+    }
+
+    .pipeline-flow {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+      gap: 15px;
+      position: relative;
+    }
+
+    .pipeline-step {
+      background: rgba(15, 23, 42, 0.8);
+      border: 1px solid var(--border-card);
+      border-radius: 12px;
+      padding: 20px 16px;
+      text-align: center;
+      position: relative;
+      transition: all 0.3s ease;
+      cursor: pointer;
+    }
+
+    .pipeline-step:hover {
+      border-color: var(--accent-cyan);
+      box-shadow: 0 0 20px rgba(56, 189, 248, 0.25);
+      transform: translateY(-4px);
+    }
+
+    .pipeline-step .step-num {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      color: var(--accent-cyan);
+      margin-bottom: 8px;
+    }
+
+    .pipeline-step i {
+      font-size: 1.8rem;
+      color: var(--accent-cyan);
+      margin-bottom: 12px;
+      display: block;
+    }
+
+    .pipeline-step h4 {
+      font-size: 0.95rem;
+      color: #fff;
+      margin-bottom: 4px;
+    }
+
+    .pipeline-step p {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    /* Projects Section & Modals */
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+      gap: 28px;
+    }
+
+    .project-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-card);
+      border-radius: 16px;
+      padding: 28px;
+      backdrop-filter: blur(12px);
+      transition: all 0.3s ease;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .project-card:hover {
+      border-color: var(--border-card-hover);
+      transform: translateY(-6px);
+      box-shadow: 0 15px 35px rgba(0, 0, 0, 0.4);
+    }
+
+    .project-badge {
+      display: inline-block;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(56, 189, 248, 0.1);
+      color: var(--accent-cyan);
+      border: 1px solid rgba(56, 189, 248, 0.2);
+      margin-bottom: 14px;
+    }
+
+    .project-card h3 {
+      font-size: 1.3rem;
+      font-weight: 700;
+      color: #fff;
+      margin-bottom: 10px;
+    }
+
+    .project-card p {
+      font-size: 0.92rem;
+      color: var(--text-muted);
+      margin-bottom: 20px;
+    }
+
+    .project-features {
+      list-style: none;
+      margin-bottom: 24px;
+    }
+
+    .project-features li {
+      font-size: 0.85rem;
+      color: var(--text-main);
+      margin-bottom: 6px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .project-features li::before {
+      content: '✓';
+      color: var(--accent-emerald);
+      font-weight: bold;
+    }
+
+    .project-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-top: 18px;
+      border-top: 1px solid rgba(255, 255, 255, 0.06);
+    }
+
+    .project-action-btn {
+      color: var(--accent-cyan);
+      background: rgba(56, 189, 248, 0.1);
+      border: 1px solid rgba(56, 189, 248, 0.2);
+      padding: 6px 14px;
+      border-radius: 8px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .project-action-btn:hover {
+      background: var(--accent-cyan);
+      color: #04101e;
+    }
+
+    /* Modal Overlay */
+    .modal-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100vw;
+      height: 100vh;
+      background: rgba(5, 8, 15, 0.85);
+      backdrop-filter: blur(16px);
+      z-index: 2000;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.3s ease;
+    }
+
+    .modal-overlay.active {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .modal-box {
+      background: #0f172a;
+      border: 1px solid var(--border-card-hover);
+      border-radius: 18px;
+      max-width: 800px;
+      width: 100%;
+      max-height: 90vh;
+      overflow-y: auto;
+      padding: 35px;
+      position: relative;
+      box-shadow: 0 25px 60px rgba(0,0,0,0.8);
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 20px;
+      right: 20px;
+      background: rgba(255, 255, 255, 0.1);
+      border: none;
+      color: #fff;
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.1rem;
+      transition: background 0.2s;
+    }
+
+    .modal-close:hover {
+      background: #ef4444;
+    }
+
+    .svg-arch-diagram {
+      width: 100%;
+      background: #090d18;
+      border: 1px solid var(--border-card);
+      border-radius: 12px;
+      padding: 20px;
+      margin: 20px 0;
+    }
+
+    /* Contact Section */
+    .contact-card {
+      background: linear-gradient(135deg, rgba(15, 23, 42, 0.9), rgba(30, 41, 59, 0.7));
+      border: 1px solid var(--border-card);
+      border-radius: 20px;
+      padding: 50px 30px;
+      text-align: center;
+      backdrop-filter: blur(16px);
+      box-shadow: 0 20px 50px rgba(0,0,0,0.4);
+    }
+
+    .contact-card h2 {
+      font-size: 2.2rem;
+      color: #fff;
+      margin-bottom: 14px;
+    }
+
+    .contact-card p {
+      color: var(--text-muted);
+      max-width: 550px;
+      margin: 0 auto 30px;
+      font-size: 1.05rem;
+    }
+
+    /* Form Fields */
+    .form-group {
+      margin-bottom: 18px;
+      text-align: left;
+    }
+
+    .form-label {
+      display: block;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+      font-family: var(--font-mono);
+    }
+
+    .form-control {
+      width: 100%;
+      padding: 12px 16px;
+      background: #090d18;
+      border: 1px solid var(--border-card);
+      border-radius: 10px;
+      color: #fff;
+      font-family: var(--font-sans);
+      font-size: 0.95rem;
+      outline: none;
+      transition: border 0.2s;
+    }
+
+    .form-control:focus {
+      border-color: var(--accent-cyan);
+    }
+
+    footer {
+      padding: 40px 0;
+      text-align: center;
+      border-top: 1px solid rgba(255, 255, 255, 0.05);
+      margin-top: 60px;
+      color: var(--text-muted);
+      font-size: 0.88rem;
+    }
+
+    .social-links {
+      display: flex;
+      justify-content: center;
+      gap: 20px;
+      margin-bottom: 16px;
+    }
+
+    .social-icon {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      background: rgba(30, 41, 59, 0.6);
+      border: 1px solid var(--border-card);
+      color: var(--text-main);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-decoration: none;
+      transition: all 0.3s;
+    }
+
+    .social-icon:hover {
+      background: var(--accent-cyan);
+      color: #04101e;
+      transform: translateY(-3px);
+    }
+
+    /* Toast notification */
+    .toast {
+      position: fixed;
+      bottom: 30px;
+      right: 30px;
+      background: #0f172a;
+      border: 1px solid var(--accent-cyan);
+      color: #fff;
+      padding: 12px 24px;
+      border-radius: 10px;
+      font-family: var(--font-mono);
+      font-size: 0.85rem;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      opacity: 0;
+      transform: translateY(20px);
+      transition: all 0.3s ease;
+      pointer-events: none;
+      z-index: 3000;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (max-width: 900px) {
+      .hero-section {
+        grid-template-columns: 1fr;
+        padding-top: 140px;
+      }
+      .nav-links {
+        display: none;
+      }
+      .hero-content h1 {
+        font-size: 2.6rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Scroll Progress Bar -->
+  <div class="scroll-progress" id="scrollProgress"></div>
+
+  <!-- Ambient Visual Layers -->
+  <div class="bg-grid"></div>
+  <div class="glow-sphere-1"></div>
+  <div class="glow-sphere-2"></div>
+
+  <!-- Navigation -->
+  <nav>
+    <a href="#" class="nav-brand">
+      <span class="logo-tag">&lt;SRI/&gt;</span>
+      <span>DevOps</span>
+    </a>
+    <ul class="nav-links">
+      <li><a href="#about">About</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#simulator">Simulator</a></li>
+      <li><a href="#pipeline">Pipeline</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+
+    <div class="nav-right-tools">
+      <div class="theme-picker" title="Change Theme Accent">
+        <span class="color-dot dot-cyan" onclick="setAccent('#38bdf8')"></span>
+        <span class="color-dot dot-emerald" onclick="setAccent('#10b981')"></span>
+        <span class="color-dot dot-purple" onclick="setAccent('#a855f7')"></span>
+        <span class="color-dot dot-amber" onclick="setAccent('#f59e0b')"></span>
+      </div>
+
+      <div class="status-badge">
+        <span class="status-dot"></span>
+        <span>Available for Roles</span>
+      </div>
+    </div>
+  </nav>
+
+  <main>
+    <!-- HERO SECTION -->
+    <section class="hero-section" id="about">
+      <div class="hero-content">
+        <div class="section-tag">DevOps & Cloud Infrastructure Engineer</div>
+        <h1>Peddapuli <br/><span class="highlight">Sri Raghavendran</span></h1>
+        <div class="hero-role">
+          <i class="fa-solid fa-server"></i> AWS • Java & Spring Boot • Kubernetes • Terraform
+        </div>
+        <p class="hero-bio">
+          Passionate DevOps Engineer specializing in cloud infrastructure automation, containerizing Java & Spring Boot microservices, zero-downtime EKS deployments, and Infrastructure as Code.
+        </p>
+        <div class="hero-actions">
+          <a href="#projects" class="btn btn-primary">
+            <i class="fa-solid fa-rocket"></i> View Work
+          </a>
+          <button class="btn btn-secondary" onclick="openContactModal()">
+            <i class="fa-solid fa-envelope"></i> Send Message
+          </button>
+          <button class="btn btn-secondary" onclick="copyEmail()">
+            <i class="fa-solid fa-copy"></i> Copy Email
+          </button>
+        </div>
+      </div>
+
+      <!-- Interactive CLI Terminal Shell -->
+      <div class="terminal-window">
+        <div class="terminal-header">
+          <div class="terminal-dots">
+            <span class="dot dot-red"></span>
+            <span class="dot dot-yellow"></span>
+            <span class="dot dot-green"></span>
+          </div>
+          <span class="terminal-title">sri@devops-cluster-01:~ (Interactive CLI)</span>
+        </div>
+        <div class="terminal-tabs">
+          <button class="terminal-tab active" onclick="switchTermTab(this, 'kubectl')">kubectl pods</button>
+          <button class="terminal-tab" onclick="switchTermTab(this, 'mvn')">mvn build</button>
+          <button class="terminal-tab" onclick="switchTermTab(this, 'java')">java Spring Boot</button>
+          <button class="terminal-tab" onclick="switchTermTab(this, 'terraform')">terraform plan</button>
+        </div>
+        <div class="terminal-body" id="terminalOutput">
+          <!-- Terminal output populated dynamically -->
+        </div>
+        <div class="terminal-prompt-line">
+          <span class="prompt-user">sri</span>:<span class="prompt-host">~$</span>
+          <input type="text" class="terminal-input-field" id="termInput" placeholder="type 'help', 'mvn', 'java', 'skills', or 'kubectl'..." onkeydown="handleTermInput(event)">
+        </div>
+      </div>
+    </section>
+
+    <!-- CERTIFICATIONS RIBBON -->
+    <div class="cert-ribbon">
+      <div class="cert-card">
+        <div class="cert-icon"><i class="fa-brands fa-aws"></i></div>
+        <div class="cert-info">
+          <h4>AWS Solutions Architect</h4>
+          <p>Associate • Amazon Web Services</p>
+        </div>
+      </div>
+      <div class="cert-card">
+        <div class="cert-icon"><i class="fa-brands fa-java"></i></div>
+        <div class="cert-info">
+          <h4>Java & Spring Boot</h4>
+          <p>Microservices Architecture</p>
+        </div>
+      </div>
+      <div class="cert-card">
+        <div class="cert-icon"><i class="fa-solid fa-dharmachakra"></i></div>
+        <div class="cert-info">
+          <h4>CKA Kubernetes</h4>
+          <p>Certified Administrator • CNCF</p>
+        </div>
+      </div>
+      <div class="cert-card">
+        <div class="cert-icon"><i class="fa-solid fa-cubes"></i></div>
+        <div class="cert-info">
+          <h4>Terraform Associate</h4>
+          <p>HashiCorp Certified IaC</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- LIVE INFRASTRUCTURE SIMULATOR -->
+    <section id="simulator">
+      <div class="section-header">
+        <div class="section-tag">Interactive Demo</div>
+        <h2 class="section-title">Live EKS Cluster & Infrastructure Calculator</h2>
+      </div>
+
+      <div class="sim-container">
+        <div class="sim-header">
+          <h3><i class="fa-solid fa-sliders" style="color: var(--accent-cyan);"></i> Scale Kubernetes Cluster Nodes</h3>
+          <span class="status-badge"><i class="fa-solid fa-bolt"></i> Real-time Simulated Capacity</span>
+        </div>
+
+        <div class="sim-slider-box">
+          <div class="sim-slider-label">
+            <span>Cluster Capacity Scale: <strong id="nodeCountLabel">8 Worker Nodes</strong></span>
+            <span>Target Auto-Scaling: <strong>ACTIVE</strong></span>
+          </div>
+          <input type="range" min="1" max="50" value="8" class="sim-slider" id="nodeSlider" oninput="updateSim(this.value)">
+        </div>
+
+        <div class="sim-metrics-grid">
+          <div class="sim-metric-card">
+            <div class="sim-metric-val" id="simCost">₹34,528/mo</div>
+            <div class="sim-metric-lbl">Est. AWS Infrastructure Cost</div>
+          </div>
+          <div class="sim-metric-card">
+            <div class="sim-metric-val" id="simRps">16,000</div>
+            <div class="sim-metric-lbl">Max Requests Per Second (RPS)</div>
+          </div>
+          <div class="sim-metric-card">
+            <div class="sim-metric-val" id="simLatency">4.2 ms</div>
+            <div class="sim-metric-lbl">Avg Response Latency SLA</div>
+          </div>
+          <div class="sim-metric-card">
+            <div class="sim-metric-val" id="simUptime">99.999%</div>
+            <div class="sim-metric-lbl">Target Availability</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SKILLS SECTION -->
+    <section id="skills">
+      <div class="section-header">
+        <div class="section-tag">Core Technical Capabilities</div>
+        <h2 class="section-title">Technical Expertise & Tooling</h2>
+      </div>
+
+      <div class="filter-bar">
+        <button class="filter-btn active" onclick="filterSkills(this, 'all')">All Skills</button>
+        <button class="filter-btn" onclick="filterSkills(this, 'java')">Java & Backend</button>
+        <button class="filter-btn" onclick="filterSkills(this, 'cloud')">Cloud & Infra</button>
+        <button class="filter-btn" onclick="filterSkills(this, 'cicd')">CI/CD & Automation</button>
+        <button class="filter-btn" onclick="filterSkills(this, 'containers')">Containers</button>
+        <button class="filter-btn" onclick="filterSkills(this, 'iac')">IaC & Config</button>
+        <button class="filter-btn" onclick="filterSkills(this, 'monitoring')">Observability</button>
+      </div>
+
+      <div class="skills-grid">
+        <div class="skill-card" data-cat="java">
+          <div>
+            <div class="skill-header">
+              <div class="skill-icon"><i class="fa-brands fa-java"></i></div>
+              <h3>Java & JVM Ecosystem</h3>
+            </div>
+            <p class="skill-desc">Building and containerizing Java 17/21 microservices with Spring Boot, Maven, and JVM garbage collection tuning.</p>
+          </div>
+          <div class="skill-tags">
+            <span class="skill-tag">Java 21</span>
+            <span class="skill-tag">Spring Boot</span>
+            <span class="skill-tag">Maven</span>
+            <span class="skill-tag">JVM Tuning</span>
+            <span class="skill-tag">Spring Actuator</span>
+          </div>
+        </div>
+
+        <div class="skill-card" data-cat="cloud">
+          <div>
+            <div class="skill-header">
+              <div class="skill-icon"><i class="fa-brands fa-aws"></i></div>
+              <h3>Cloud Architecture</h3>
+            </div>
+            <p class="skill-desc">Designing multi-region, resilient AWS cloud ecosystems with VPCs, IAM security, and auto-scaling EC2/RDS.</p>
+          </div>
+          <div class="skill-tags">
+            <span class="skill-tag">AWS EC2</span>
+            <span class="skill-tag">S3</span>
+            <span class="skill-tag">VPC</span>
+            <span class="skill-tag">IAM</span>
+            <span class="skill-tag">RDS</span>
+          </div>
+        </div>
+
+        <div class="skill-card" data-cat="cicd">
+          <div>
+            <div class="skill-header">
+              <div class="skill-icon"><i class="fa-solid fa-code-branch"></i></div>
+              <h3>CI/CD Pipelines</h3>
+            </div>
+            <p class="skill-desc">Building automated Maven build, test, and release workflows with zero downtime and security gates.</p>
+          </div>
+          <div class="skill-tags">
+            <span class="skill-tag">Jenkins</span>
+            <span class="skill-tag">GitHub Actions</span>
+            <span class="skill-tag">GitLab CI</span>
+            <span class="skill-tag">Bash</span>
+            <span class="skill-tag">Python</span>
+          </div>
+        </div>
+
+        <div class="skill-card" data-cat="containers">
+          <div>
+            <div class="skill-header">
+              <div class="skill-icon"><i class="fa-brands fa-docker"></i></div>
+              <h3>Containers & Orchestration</h3>
+            </div>
+            <p class="skill-desc">Packaging Java microservices into multi-stage Alpine Docker images and deploying EKS clusters.</p>
+          </div>
+          <div class="skill-tags">
+            <span class="skill-tag">Docker</span>
+            <span class="skill-tag">Kubernetes</span>
+            <span class="skill-tag">Helm</span>
+            <span class="skill-tag">Container Security</span>
+          </div>
+        </div>
+
+        <div class="skill-card" data-cat="iac">
+          <div>
+            <div class="skill-header">
+              <div class="skill-icon"><i class="fa-solid fa-cubes"></i></div>
+              <h3>Infrastructure as Code</h3>
+            </div>
+            <p class="skill-desc">Writing reusable, version-controlled Terraform modules to provision production cloud environments predictably.</p>
+          </div>
+          <div class="skill-tags">
+            <span class="skill-tag">Terraform</span>
+            <span class="skill-tag">CloudFormation</span>
+            <span class="skill-tag">Ansible</span>
+          </div>
+        </div>
+
+        <div class="skill-card" data-cat="monitoring">
+          <div>
+            <div class="skill-header">
+              <div class="skill-icon"><i class="fa-solid fa-chart-line"></i></div>
+              <h3>Observability & Alerting</h3>
+            </div>
+            <p class="skill-desc">Real-time Spring Boot Actuator metrics, JVM telemetry, and Prometheus/Grafana dashboarding.</p>
+          </div>
+          <div class="skill-tags">
+            <span class="skill-tag">Prometheus</span>
+            <span class="skill-tag">Grafana</span>
+            <span class="skill-tag">Spring Actuator</span>
+            <span class="skill-tag">CloudWatch</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- DEVOPS PIPELINE VISUALIZER -->
+    <section id="pipeline">
+      <div class="section-header">
+        <div class="section-tag">DevOps Workflow</div>
+        <h2 class="section-title">End-to-End Automation Pipeline</h2>
+      </div>
+
+      <div class="pipeline-container">
+        <div class="pipeline-flow">
+          <div class="pipeline-step">
+            <div class="step-num">STEP 01</div>
+            <i class="fa-brands fa-git-alt"></i>
+            <h4>Version Control</h4>
+            <p>Git feature branches & PRs</p>
+          </div>
+
+          <div class="pipeline-step">
+            <div class="step-num">STEP 02</div>
+            <i class="fa-brands fa-java"></i>
+            <h4>Java Maven CI</h4>
+            <p>Maven test, lint & package JAR</p>
+          </div>
+
+          <div class="pipeline-step">
+            <div class="step-num">STEP 03</div>
+            <i class="fa-brands fa-docker"></i>
+            <h4>Containerize</h4>
+            <p>Multi-stage Docker builds to ECR</p>
+          </div>
+
+          <div class="pipeline-step">
+            <div class="step-num">STEP 04</div>
+            <i class="fa-solid fa-layer-group"></i>
+            <h4>IaC Provision</h4>
+            <p>Terraform modules on AWS</p>
+          </div>
+
+          <div class="pipeline-step">
+            <div class="step-num">STEP 05</div>
+            <i class="fa-solid fa-dharmachakra"></i>
+            <h4>K8s Deploy</h4>
+            <p>Helm rolling update on EKS</p>
+          </div>
+
+          <div class="pipeline-step">
+            <div class="step-num">STEP 06</div>
+            <i class="fa-solid fa-wave-square"></i>
+            <h4>Observability</h4>
+            <p>Prometheus & Spring Actuator</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROJECTS SECTION -->
+    <section id="projects">
+      <div class="section-header">
+        <div class="section-tag">Featured Engineering Work</div>
+        <h2 class="section-title">Production Projects</h2>
+      </div>
+
+      <div class="projects-grid">
+
+        <!-- Java Spring Boot Project -->
+        <div class="project-card">
+          <div>
+            <span class="project-badge">JAVA 21 • SPRING BOOT • EKS</span>
+            <h3>Java Spring Boot Microservices Deployment</h3>
+            <p>Architected multi-stage Maven build pipelines for Java 21 Spring Boot services running on Amazon EKS with auto-scaling and Prometheus metrics.</p>
+            <ul class="project-features">
+              <li>Multi-stage Docker builds using Eclipse Temurin JDK/JRE 21</li>
+              <li>JVM heap tuning (-XX:MaxRAMPercentage=75.0)</li>
+              <li>Spring Boot Actuator custom telemetry exported to Grafana</li>
+            </ul>
+          </div>
+          <div class="project-footer">
+            <button class="project-action-btn" onclick="openArchModal('java')">
+              <i class="fa-solid fa-diagram-project"></i> Java Docker Spec
+            </button>
+            <a href="https://github.com/raghavendran0045-ship-it" target="_blank" rel="noopener" class="project-action-btn">
+              GitHub <i class="fa-solid fa-arrow-up-right-from-square"></i>
+            </a>
+          </div>
+        </div>
+
+        <!-- Project 1 -->
+        <div class="project-card">
+          <div>
+            <span class="project-badge">AUTOMATED CI/CD • EKS</span>
+            <h3>Enterprise CI/CD Pipeline on AWS</h3>
+            <p>Architected a fully automated continuous integration and delivery pipeline deploying containerized microservices to Amazon EKS clusters with zero downtime.</p>
+            <ul class="project-features">
+              <li>Automated Jenkins pipeline triggered by GitHub webhooks</li>
+              <li>Multi-stage Docker image builds pushed to Amazon ECR</li>
+              <li>Kubernetes Helm deployments with health checks</li>
+            </ul>
+          </div>
+          <div class="project-footer">
+            <button class="project-action-btn" onclick="openArchModal('eks')">
+              <i class="fa-solid fa-diagram-project"></i> Architecture Specs
+            </button>
+            <a href="https://github.com/raghavendran0045-ship-it" target="_blank" rel="noopener" class="project-action-btn">
+              GitHub <i class="fa-solid fa-arrow-up-right-from-square"></i>
+            </a>
+          </div>
+        </div>
+
+        <!-- Project 2 -->
+        <div class="project-card">
+          <div>
+            <span class="project-badge">INFRASTRUCTURE AS CODE</span>
+            <h3>Terraform AWS Cloud Infrastructure</h3>
+            <p>Provisioned secure, production-grade cloud environments using reusable Terraform modules with S3 remote state locking and DynamoDB.</p>
+            <ul class="project-features">
+              <li>VPC with public/private subnets across Multi-AZ</li>
+              <li>Auto Scaling EC2 instances behind Application Load Balancer</li>
+              <li>IAM strict least-privilege security roles</li>
+            </ul>
+          </div>
+          <div class="project-footer">
+            <button class="project-action-btn" onclick="openArchModal('terraform')">
+              <i class="fa-solid fa-diagram-project"></i> Architecture Specs
+            </button>
+            <a href="https://github.com/raghavendran0045-ship-it" target="_blank" rel="noopener" class="project-action-btn">
+              GitHub <i class="fa-solid fa-arrow-up-right-from-square"></i>
+            </a>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- CONTACT SECTION -->
+    <section id="contact">
+      <div class="contact-card">
+        <div class="section-tag" style="justify-content: center;">Get In Touch</div>
+        <h2>Let's Build Scalable Infrastructure Together</h2>
+        <p>Whether you're looking to automate your cloud deployments, migrate Java microservices to Kubernetes, or optimize your DevOps pipeline, I'm always open to discussing new opportunities.</p>
+
+        <div style="display: flex; justify-content: center; gap: 16px; flex-wrap: wrap;">
+          <button class="btn btn-primary" onclick="openContactModal()">
+            <i class="fa-solid fa-paper-plane"></i> Send Message
+          </button>
+          <button class="btn btn-secondary" onclick="copyEmail()">
+            <i class="fa-solid fa-copy"></i> Copy Address
+          </button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="social-links">
+      <a href="https://github.com/raghavendran0045-ship-it" target="_blank" rel="noopener" class="social-icon" title="GitHub">
+        <i class="fa-brands fa-github"></i>
+      </a>
+      <a href="#" target="_blank" rel="noopener" class="social-icon" title="LinkedIn">
+        <i class="fa-brands fa-linkedin-in"></i>
+      </a>
+      <a href="mailto:raghavendran0045@example.com" class="social-icon" title="Email">
+        <i class="fa-solid fa-envelope"></i>
+      </a>
+    </div>
+    <p>© 2026 Peddapuli Sri Raghavendran • Cloud & DevOps Engineer</p>
+  </footer>
+
+  <!-- Toast Alert -->
+  <div class="toast" id="toast">
+    <i class="fa-solid fa-circle-check" style="color: var(--accent-emerald);" id="toastIcon"></i>
+    <span id="toastText">Email copied to clipboard!</span>
+  </div>
+
+  <!-- ARCHITECTURE SPEC MODAL -->
+  <div class="modal-overlay" id="archModal">
+    <div class="modal-box">
+      <button class="modal-close" onclick="closeArchModal()"><i class="fa-solid fa-xmark"></i></button>
+      <h2 id="modalTitle" style="color: #fff; margin-bottom: 10px;">Architecture Details</h2>
+      <p id="modalSub" style="color: var(--text-muted); font-size: 0.92rem; margin-bottom: 20px;"></p>
+      
+      <!-- SVG Vector Cloud Diagram -->
+      <div class="svg-arch-diagram">
+        <svg viewBox="0 0 700 240" fill="none" xmlns="http://www.w3.org/2000/svg" style="width:100%; height:auto;">
+          <!-- Internet Gateway -->
+          <rect x="20" y="90" width="100" height="60" rx="8" fill="#1e293b" stroke="#38bdf8" stroke-width="2"/>
+          <text x="70" y="125" fill="#fff" font-size="12" font-weight="bold" text-anchor="middle">Internet GW</text>
+          
+          <path d="M120 120 L190 120" stroke="#38bdf8" stroke-width="2" stroke-dasharray="4 4"/>
+          
+          <!-- ALB -->
+          <rect x="190" y="90" width="110" height="60" rx="8" fill="#1e293b" stroke="#6366f1" stroke-width="2"/>
+          <text x="245" y="125" fill="#fff" font-size="12" font-weight="bold" text-anchor="middle">App Load Balancer</text>
+          
+          <path d="M300 120 L370 120" stroke="#6366f1" stroke-width="2"/>
+          
+          <!-- Private VPC & EKS -->
+          <rect x="370" y="30" width="300" height="180" rx="12" fill="rgba(15, 23, 42, 0.9)" stroke="#10b981" stroke-width="2"/>
+          <text x="390" y="55" fill="#10b981" font-size="13" font-weight="bold">AWS Private VPC (Multi-AZ)</text>
+          
+          <!-- EKS Worker 1 (Java Spring Boot) -->
+          <rect x="390" y="80" width="130" height="50" rx="6" fill="#090d18" stroke="#38bdf8"/>
+          <text x="455" y="110" fill="#fff" font-size="10" text-anchor="middle">Java Pod (Temurin 21)</text>
+
+          <!-- EKS Worker 2 -->
+          <rect x="390" y="145" width="130" height="50" rx="6" fill="#090d18" stroke="#38bdf8"/>
+          <text x="455" y="175" fill="#fff" font-size="10" text-anchor="middle">Spring Gateway Pod</text>
+
+          <!-- RDS Database -->
+          <rect x="545" y="110" width="110" height="60" rx="6" fill="#090d18" stroke="#f59e0b"/>
+          <text x="600" y="145" fill="#fff" font-size="11" text-anchor="middle">RDS PostgreSQL</text>
+        </svg>
+      </div>
+
+      <div style="font-family: var(--font-mono); font-size: 0.82rem; background: #090d18; padding: 16px; border-radius: 8px; border: 1px solid var(--border-card); color: var(--text-muted); white-space: pre-wrap;" id="modalCode">
+        // Infrastructure HCL snippet preview...
+      </div>
+    </div>
+  </div>
+
+  <!-- CONTACT MODAL -->
+  <div class="modal-overlay" id="contactModal">
+    <div class="modal-box" style="max-width: 500px;">
+      <button class="modal-close" onclick="closeContactModal()"><i class="fa-solid fa-xmark"></i></button>
+      <h2 style="color: #fff; margin-bottom: 8px;">Send a Direct Message</h2>
+      <p style="color: var(--text-muted); font-size: 0.9rem; margin-bottom: 24px;">Fill out your details and I'll get back to you shortly.</p>
+      
+      <form onsubmit="handleContactSubmit(event)">
+        <div class="form-group">
+          <label class="form-label">YOUR NAME</label>
+          <input type="text" class="form-control" placeholder="e.g. Sarah Jenkins" required>
+        </div>
+        <div class="form-group">
+          <label class="form-label">EMAIL ADDRESS</label>
+          <input type="email" class="form-control" placeholder="sarah@company.com" required>
+        </div>
+        <div class="form-group">
+          <label class="form-label">MESSAGE</label>
+          <textarea class="form-control" rows="4" placeholder="Describe your project or DevOps opportunity..." required></textarea>
+        </div>
+        <button type="submit" class="btn btn-primary" style="width: 100%; justify-content: center;">
+          <i class="fa-solid fa-paper-plane"></i> Dispatch Message
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- JavaScript Logic -->
+  <script>
+    // Scroll Progress Indicator
+    window.addEventListener('scroll', () => {
+      const winScroll = document.documentElement.scrollTop || document.body.scrollTop;
+      const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+      const scrolled = (winScroll / height) * 100;
+      document.getElementById('scrollProgress').style.width = scrolled + '%';
+    });
+
+    // Dynamic Accent Color Switcher
+    function setAccent(color) {
+      document.documentElement.style.setProperty('--accent-cyan', color);
+      showToast('Accent theme color updated!');
+    }
+
+    // Interactive CLI Terminal Shell Engine
+    const termOutputs = {
+      kubectl: `
+<span class="prompt-user">sri@devops-cluster</span>:<span class="prompt-host">~</span>$ kubectl get pods -n production
+NAME                                READY   STATUS    RESTARTS   AGE
+java-spring-api-7f89c8949b-x2k4l    1/1     <span class="out-success">Running</span>   0          14d
+auth-service-5d6b47c94-9qzp2        1/1     <span class="out-success">Running</span>   0          14d
+payment-worker-84d9bc774d-m8w1s     1/1     <span class="out-success">Running</span>   0          5d
+redis-cluster-cache-0               1/1     <span class="out-success">Running</span>   0          30d
+      `,
+      mvn: `
+<span class="prompt-user">sri@devops-cluster</span>:<span class="prompt-host">~</span>$ mvn clean package -DskipTests
+[INFO] Scanning for projects...
+[INFO] Building spring-boot-microservice 2.1.0-RELEASE
+[INFO] --- maven-compiler-plugin:3.11.0:compile ---
+[INFO] Compiling 42 source files with Java 21 (Eclipse Temurin)
+[INFO] --- spring-boot-maven-plugin:3.2.0:repackage ---
+[INFO] ------------------------------------------------------------------------
+[INFO] <span class="out-success">BUILD SUCCESS</span> (Total time: 14.825 s)
+[INFO] Target: /target/microservice-exec.jar (48.2 MB)
+      `,
+      java: `
+<span class="prompt-user">sri@devops-cluster</span>:<span class="prompt-host">~</span>$ java -XX:MaxRAMPercentage=75.0 -jar target/microservice-exec.jar
+  .   ____          _            __ _ _
+ /\\\\ / ___'_ __ _ _(_)_ __  __ _ \\ \\ \\ \\
+( ( )\\___ | '_ | '_| | '_ \\/ _\` | \\ \\ \\ \\
+ \\\\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+ :: <span class="out-success">Spring Boot</span> ::                (v3.2.0)
+
+[INFO] Started MicroserviceApplication in 2.148 seconds
+[INFO] <span class="out-success">Prometheus Actuator listening on port 8080/actuator/prometheus</span>
+      `,
+      terraform: `
+<span class="prompt-user">sri@devops-cluster</span>:<span class="prompt-host">~</span>$ terraform plan -out=tfplan.binary
+<span class="out-info">Terraform used the selected providers to generate the execution plan:</span>
+
+<span class="out-success">+ aws_vpc.main_vpc</span>
+<span class="out-success">+ aws_eks_cluster.prod_eks</span>
+<span class="out-success">+ aws_security_group.cluster_sg</span>
+
+<span class="out-info">Plan: 3 to add, 0 to change, 0 to destroy.</span>
+<span class="out-success">✔ Infrastructure state lock acquired. Ready for apply.</span>
+      `
+    };
+
+    function switchTermTab(buttonEl, key) {
+      document.querySelectorAll('.terminal-tab').forEach(btn => btn.classList.remove('active'));
+      if(buttonEl) buttonEl.classList.add('active');
+      document.getElementById('terminalOutput').innerHTML = termOutputs[key].trim();
+    }
+
+    document.getElementById('terminalOutput').innerHTML = termOutputs.kubectl.trim();
+
+    function handleTermInput(event) {
+      if (event.key === 'Enter') {
+        const inputVal = event.target.value.trim().toLowerCase();
+        event.target.value = '';
+        const outputBox = document.getElementById('terminalOutput');
+
+        let response = '';
+        if (inputVal === 'help') {
+          response = `<br/><span class="out-info">Available Commands:</span><br/>• <span class="out-success">java</span> - Run Spring Boot microservice<br/>• <span class="out-success">mvn</span> - Run Maven build<br/>• <span class="out-success">skills</span> - Display Java & DevOps competencies<br/>• <span class="out-success">projects</span> - View production projects<br/>• <span class="out-success">hire</span> - Get contact details<br/>• <span class="out-success">kubectl</span> - Run cluster status<br/>• <span class="out-success">terraform</span> - Run IaC dry-run<br/>• <span class="out-success">clear</span> - Clear output<br/>`;
+        } else if (inputVal === 'skills') {
+          response = `<br/><span class="out-success">★ Skills:</span> Java 21, Spring Boot, Maven, AWS, EKS, Terraform, Jenkins, Docker, Prometheus, Grafana<br/>`;
+        } else if (inputVal === 'projects') {
+          response = `<br/><span class="out-success">★ Projects:</span> 1. Java Spring Boot Microservices | 2. AWS EKS CI/CD Pipeline | 3. Terraform Cloud IaC<br/>`;
+        } else if (inputVal === 'hire' || inputVal === 'contact') {
+          response = `<br/><span class="out-success">★ Contact Sri:</span> Email: raghavendran0045@example.com | GitHub: raghavendran0045-ship-it<br/>`;
+        } else if (inputVal === 'clear') {
+          outputBox.innerHTML = '';
+          return;
+        } else if (termOutputs[inputVal]) {
+          outputBox.innerHTML = termOutputs[inputVal].trim();
+          return;
+        } else {
+          response = `<br/><span class="out-warn">Command not found: '${inputVal}'. Type 'help' for available commands.</span><br/>`;
+        }
+
+        outputBox.innerHTML += `<br/><span class="prompt-user">sri</span>:<span class="prompt-host">~$</span> ${inputVal}${response}`;
+        outputBox.scrollTop = outputBox.scrollHeight;
+      }
+    }
+
+    // Infrastructure Simulator Engine
+    function updateSim(val) {
+      document.getElementById('nodeCountLabel').innerText = val + ' Worker Nodes';
+      const costInINR = Math.round(val * 52 * 83);
+      const rps = val * 2000;
+      const latency = (5.0 / (val * 0.2 + 1)).toFixed(1);
+
+      document.getElementById('simCost').innerText = '₹' + costInINR.toLocaleString('en-IN') + '/mo';
+      document.getElementById('simRps').innerText = rps.toLocaleString();
+      document.getElementById('simLatency').innerText = latency + ' ms';
+    }
+
+    // Skills Filter
+    function filterSkills(buttonEl, cat) {
+      document.querySelectorAll('.filter-btn').forEach(btn => btn.classList.remove('active'));
+      buttonEl.classList.add('active');
+
+      const cards = document.querySelectorAll('.skill-card');
+      cards.forEach(card => {
+        if (cat === 'all' || card.getAttribute('data-cat') === cat) {
+          card.style.display = 'flex';
+        } else {
+          card.style.display = 'none';
+        }
+      });
+    }
+
+    // Architecture Modal Handlers
+    const archData = {
+      java: {
+        title: "Java 21 Spring Boot Microservice Containerization",
+        sub: "Multi-stage Dockerfile using Eclipse Temurin JDK/JRE and Spring Boot Actuator telemetry.",
+        code: `FROM eclipse-temurin:21-jdk-alpine AS builder\nWORKDIR /app\nCOPY . .\nRUN ./mvnw clean package -DskipTests\n\nFROM eclipse-temurin:21-jre-alpine\nWORKDIR /app\nCOPY --from=builder /app/target/*.jar app.jar\nEXPOSE 8080 8081\nENTRYPOINT ["java", "-XX:MaxRAMPercentage=75.0", "-jar", "app.jar"]`
+      },
+      eks: {
+        title: "Enterprise AWS EKS CI/CD Pipeline Architecture",
+        sub: "Multi-AZ Kubernetes cluster setup with Jenkins CI and Helm zero-downtime rolling deployments.",
+        code: `module "eks_cluster" {\n  source          = "terraform-aws-modules/eks/aws"\n  cluster_name    = "prod-eks-cluster"\n  cluster_version = "1.28"\n  subnets         = module.vpc.private_subnets\n}`
+      },
+      terraform: {
+        title: "Modular Terraform Infrastructure as Code",
+        sub: "Declarative AWS VPC, Auto Scaling EC2, Multi-AZ RDS, and IAM security policies.",
+        code: `resource "aws_vpc" "main" {\n  cidr_block           = "10.0.0.0/16"\n  enable_dns_hostnames = true\n  tags = { Environment = "production" }\n}`
+      }
+    };
+
+    function openArchModal(key) {
+      const data = archData[key];
+      document.getElementById('modalTitle').innerText = data.title;
+      document.getElementById('modalSub').innerText = data.sub;
+      document.getElementById('modalCode').innerText = data.code;
+      document.getElementById('archModal').classList.add('active');
+    }
+
+    function closeArchModal() {
+      document.getElementById('archModal').classList.remove('active');
+    }
+
+    // Contact Modal Handlers
+    function openContactModal() {
+      document.getElementById('contactModal').classList.add('active');
+    }
+
+    function closeContactModal() {
+      document.getElementById('contactModal').classList.remove('active');
+    }
+
+    function handleContactSubmit(e) {
+      e.preventDefault();
+      closeContactModal();
+      showToast('Message sent successfully! Thank you.');
+    }
+
+    // Toast Alert
+    function showToast(text) {
+      const toast = document.getElementById('toast');
+      document.getElementById('toastText').innerText = text;
+      toast.classList.add('show');
+      setTimeout(() => {
+        toast.classList.remove('show');
+      }, 3200);
+    }
+
+    function copyEmail() {
+      const email = 'raghavendran0045@example.com';
+      navigator.clipboard.writeText(email).then(() => {
+        showToast('Email copied to clipboard!');
+      });
+    }
+  </script>
+</body>
+</html>
